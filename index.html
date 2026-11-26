@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>AX YOUR BODY · 시안 3 (Ethereal) 화면 모음</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
+  <style>
+    :root { --bg: #0d0e0f; --panel: #1b1c1d; --line: #343536; --ink: #e3e2e3; --muted: #929189; --accent: #ffdcbd; }
+    * { box-sizing: border-box; }
+    body { margin: 0; background: var(--bg); color: var(--ink); font-family: "Pretendard", system-ui, sans-serif; }
+    header { position: sticky; top: 0; z-index: 5; background: rgba(13,14,15,.9); backdrop-filter: blur(12px); border-bottom: 1px solid var(--line); padding: 16px 24px; display: flex; flex-wrap: wrap; gap: 12px 24px; align-items: center; justify-content: space-between; }
+    h1 { margin: 0; font-size: 20px; font-weight: 600; letter-spacing: -0.02em; }
+    .sub { color: var(--muted); font-size: 13px; margin-top: 4px; }
+    .open-app { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 0 20px; border-radius: 999px; background: #fff; color: #121315; font-weight: 600; text-decoration: none; font-size: 15px; }
+    nav { display: flex; flex-wrap: wrap; gap: 6px; padding: 12px 24px 0; }
+    nav a { color: var(--muted); font-size: 13px; text-decoration: none; padding: 6px 12px; border: 1px solid var(--line); border-radius: 999px; }
+    nav a:hover { color: var(--accent); border-color: var(--accent); }
+    h2 { font-size: 15px; font-weight: 600; color: var(--accent); margin: 32px 24px 0; letter-spacing: 0.02em; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 28px; padding: 16px 24px 48px; }
+    figure { margin: 0; }
+    .phone { width: 100%; aspect-ratio: 375 / 812; border-radius: 28px; overflow: hidden; border: 1px solid var(--line); background: #121315; position: relative; }
+    .phone iframe { position: absolute; top: 0; left: 0; width: 375px; height: 812px; border: 0; transform-origin: 0 0; }
+    figcaption { display: flex; justify-content: space-between; align-items: baseline; margin-top: 10px; font-size: 14px; }
+    figcaption a { color: var(--muted); font-size: 12px; text-decoration: none; }
+    figcaption a:hover { color: var(--accent); }
+    .id { color: var(--accent); font-weight: 600; margin-right: 6px; }
+  </style>
+</head>
+<body>
+  <header>
+    <div>
+      <h1>AX YOUR BODY · 시안 3 (Ethereal Craft) 화면 모음</h1>
+      <div class="sub">Google Stitch 시안 (세 번째 zip, 2026-11-26) · 화면 15개 · 휴대폰 화면(375×812) 기준 · 각 화면 안에서 직접 눌러 볼 수 있어요</div>
+    </div>
+    <a class="open-app" href="app/index.html">▶ 통합 앱으로 보기 (최신 화면 15개 연결)</a>
+  </header>
+  <nav id="jump"></nav>
+
+  <h2 id="g-s">필수 화면</h2>
+  <div class="grid" id="grid-s"></div>
+  <h2 id="g-p">부수 화면</h2>
+  <div class="grid" id="grid-p"></div>
+
+  <script>
+    const screens = [
+      ["S01", "오늘", "s01-today/code.html", "s"],
+      ["S02", "오늘 운동 진행", "s02-workout/code.html", "s"],
+      ["S03", "운동 완료 요약", "s03-done/code.html", "s"],
+      ["S04", "운동 기록", "s04-history/code.html", "s"],
+      ["S05", "먹은 기록", "s05-meals/code.html", "s"],
+      ["S06", "내 몸", "s06-body/code.html", "s"],
+      ["S07", "몸 구성 재기", "s07-measure/code.html", "s"],
+      ["P01", "처음 설정", "p01-onboarding/code.html", "p"],
+      ["P02", "이번 주 돌아보기", "p02-weekly-review/code.html", "p"],
+      ["P03", "알림 설정", "p03-notifications/code.html", "p"],
+      ["P04", "운동 기구 목록", "p04-equipment/code.html", "p"],
+      ["P05", "잠 기록 상세", "p05-sleep/code.html", "p"],
+      ["P06", "기록 고치기", "p06-edit/code.html", "p"],
+      ["P06", "기록 지우기 확인", "p06-delete/code.html", "p"],
+      ["P07", "내 정보", "p07-profile/code.html", "p"]
+    ];
+    const jump = document.getElementById("jump");
+    screens.forEach(([id, name, src, group], i) => {
+      const fig = document.createElement("figure");
+      fig.id = "screen-" + i;
+      fig.innerHTML = `
+        <div class="phone"><iframe src="${src}" title="${id} ${name}" loading="lazy"></iframe></div>
+        <figcaption><span><span class="id">${id}</span>${name}</span><a href="${src}" target="_blank" rel="noopener">새 창으로 열기 ↗</a></figcaption>`;
+      document.getElementById("grid-" + group).appendChild(fig);
+      const a = document.createElement("a");
+      a.href = "#screen-" + i; a.textContent = `${id} ${name}`;
+      jump.appendChild(a);
+    });
+    // 휴대폰 틀 크기에 맞춰 375×812 화면을 줄여 보여 줌
+    function fit() {
+      document.querySelectorAll(".phone").forEach(p => {
+        const f = p.querySelector("iframe");
+        f.style.transform = `scale(${p.clientWidth / 375})`;
+      });
+    }
+    addEventListener("resize", fit);
+    fit();
+  </script>
+</body>
+</html>

@@ -1,0 +1,175 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>AX YOUR BODY · 시안 3 통합 앱 (최신)</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
+  <style>
+    :root { --bg: #0d0e0f; --panel: #1b1c1d; --line: #343536; --ink: #e3e2e3; --muted: #929189; --accent: #ffdcbd; }
+    * { box-sizing: border-box; }
+    html, body { margin: 0; height: 100%; background: var(--bg); color: var(--ink); font-family: "Pretendard", system-ui, sans-serif; }
+    .layout { display: grid; grid-template-columns: 280px 1fr; height: 100vh; }
+    aside { border-right: 1px solid var(--line); padding: 20px 16px; overflow-y: auto; }
+    aside h1 { font-size: 16px; font-weight: 600; margin: 0 0 4px; }
+    aside .sub { font-size: 12px; color: var(--muted); margin-bottom: 16px; line-height: 1.5; }
+    aside h2 { font-size: 12px; color: var(--accent); font-weight: 600; margin: 16px 0 6px; letter-spacing: .04em; }
+    .jump { display: block; width: 100%; text-align: left; background: transparent; border: 0; color: var(--muted); font: inherit; font-size: 14px; padding: 9px 10px; border-radius: 10px; cursor: pointer; }
+    .jump:hover { background: var(--panel); color: var(--ink); }
+    .jump[aria-current="true"] { background: var(--panel); color: var(--ink); box-shadow: inset 2px 0 0 var(--accent); }
+    .jump b { color: var(--accent); font-weight: 600; margin-right: 6px; }
+    .stage { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 12px; padding: 16px; overflow: auto; }
+    .bar { display: flex; gap: 8px; align-items: center; font-size: 13px; color: var(--muted); }
+    .bar button { min-height: 36px; padding: 0 14px; border-radius: 999px; border: 1px solid var(--line); background: var(--panel); color: var(--ink); font: inherit; font-size: 13px; cursor: pointer; }
+    .bar button:disabled { opacity: .4; cursor: default; }
+    .badge { color: var(--accent); font-weight: 600; }
+    .phone { width: 375px; height: 812px; border-radius: 40px; border: 8px solid #1f2021; overflow: hidden; background: #121315; box-shadow: 0 30px 80px rgba(0,0,0,.6); flex: none; }
+    .phone iframe { width: 100%; height: 100%; border: 0; display: block; }
+    .note { font-size: 12px; color: var(--muted); max-width: 375px; text-align: center; line-height: 1.5; }
+    .note.warn { color: var(--accent); }
+    /* phone-sized screens: app fills the screen, list opens from a button */
+    @media (max-width: 700px) {
+      .layout { grid-template-columns: 1fr; }
+      aside { display: none; position: fixed; inset: 0; z-index: 20; background: var(--bg); }
+      aside.open { display: block; }
+      .stage { padding: 0; gap: 0; justify-content: flex-start; }
+      .bar { width: 100%; padding: 8px 12px; justify-content: space-between; border-bottom: 1px solid var(--line); }
+      .phone { width: 100%; height: calc(100vh - 53px); border: 0; border-radius: 0; box-shadow: none; }
+      .note { display: none; }
+    }
+    @media (min-width: 701px) { #menuBtn, #closeMenu { display: none; } }
+  </style>
+</head>
+<body>
+  <div class="layout">
+    <aside id="aside">
+      <button class="jump" id="closeMenu">✕ 닫기</button>
+      <h1>AX YOUR BODY · 시안 3</h1>
+      <div class="sub">Ethereal Craft · 최신(세 번째 zip) 화면 15개를 이은 통합 앱이에요. 화면 안 버튼을 눌러 이동하거나, 이 목록에서 바로 가요.</div>
+      <h2>필수 화면</h2><div id="list-s"></div>
+      <h2>부수 화면</h2><div id="list-p"></div>
+    </aside>
+    <div class="stage">
+      <div class="bar">
+        <button id="menuBtn">☰ 화면 목록</button>
+        <button id="backBtn" disabled>← 뒤로</button>
+        <span>지금 화면: <span class="badge" id="badge"></span></span>
+      </div>
+      <div class="phone"><iframe id="screen" title="앱 화면"></iframe></div>
+      <div class="note" id="note">화면 안 버튼(아래 탭, 오늘 운동 시작, 그만하기, 저장하기 등)을 누르면 다음 화면으로 넘어가요.</div>
+    </div>
+  </div>
+
+  <script>
+    const SCREENS = {
+      S01: ["오늘", "../s01-today/code.html"],
+      S02: ["오늘 운동 진행", "../s02-workout/code.html"],
+      S03: ["운동 완료 요약", "../s03-done/code.html"],
+      S04: ["운동 기록", "../s04-history/code.html"],
+      S05: ["먹은 기록", "../s05-meals/code.html"],
+      S06: ["내 몸", "../s06-body/code.html"],
+      S07: ["몸 구성 재기", "../s07-measure/code.html"],
+      P01: ["처음 설정", "../p01-onboarding/code.html"],
+      P02: ["이번 주 돌아보기", "../p02-weekly-review/code.html"],
+      P03: ["알림 설정", "../p03-notifications/code.html"],
+      P04: ["운동 기구 목록", "../p04-equipment/code.html"],
+      P05: ["잠 기록 상세", "../p05-sleep/code.html"],
+      P06: ["기록 고치기", "../p06-edit/code.html"],
+      P06D: ["기록 지우기 확인", "../p06-delete/code.html"],
+      P07: ["내 정보", "../p07-profile/code.html"]
+    };
+    const frame = document.getElementById("screen");
+    const stack = [];
+    let current = null, setCount = 0;
+
+    // 화면 목록
+    for (const [id, [name]] of Object.entries(SCREENS)) {
+      const b = document.createElement("button");
+      b.className = "jump"; b.dataset.id = id;
+      b.innerHTML = `<b>${id.replace("D", "")}</b>${name}`;
+      b.onclick = () => { go(id); document.getElementById("aside").classList.remove("open"); };
+      document.getElementById(id.startsWith("S") ? "list-s" : "list-p").appendChild(b);
+    }
+
+    function go(id, push = true) {
+      if (!SCREENS[id] || id === current) return;
+      if (push && current) stack.push(current);
+      current = id; setCount = 0;
+      frame.src = SCREENS[id][1];
+      document.getElementById("badge").textContent = `${id.replace("D", "")} ${SCREENS[id][0]}`;
+      document.querySelectorAll(".jump[data-id]").forEach(b => b.setAttribute("aria-current", b.dataset.id === id));
+      document.getElementById("backBtn").disabled = stack.length === 0;
+      try { history.replaceState(null, "", "#" + id); } catch (e) {}
+    }
+    function back() { if (stack.length) go(stack.pop(), false); document.getElementById("backBtn").disabled = stack.length === 0; }
+
+    // 화면 안 버튼 → 다음 화면 (글자로 찾음)
+    function route(text, el) {
+      const t = text.replace(/\s+/g, " ").trim();
+      const inNav = !!el.closest("nav, footer, [class*='fixed'][class*='bottom']");
+      const has = s => t.includes(s);
+      if (inNav && t.length < 30) {
+        if (has("운동 기록")) return "S04";
+        if (has("먹은 기록")) return "S05";
+        if (has("내 몸")) return "S06";
+        if (has("오늘")) return "S01";
+      }
+      if (/^arrow_back/.test(t) || t === "취소") return "BACK";
+      if (has("오늘로 돌아가기") || has("첫 운동 준비하기") || has("내 정보 저장하기")) return "S01";
+      if (has("오늘 운동 시작")) return "S02";
+      if (has("한 세트 끝")) return "SET";
+      if (has("그만하기")) return current === "S07" ? "S06" : "S01";
+      if (has("잠 기록 보기")) return "P05";
+      if (has("이번 주 돌아보기") || has("이번 주 목표 바꾸기") || has("목표 변경")) return "P02";
+      if (has("다음 주 목표 저장하기")) return "S04";
+      if (has("몸 구성 재기")) return "S07";
+      if (current === "S07" && has("저장하기")) return "S06";
+      if (has("알림 설정 저장하기")) return "P07";
+      if (current === "P07" && has("설정하기")) return "P03";
+      if (has("전체 기구 보기") || has("기구가 사용 중")) return "P04";
+      if (has("전체 지우기")) return "P06D";
+      if (has("기록 지우기") || has("수정 내용 저장하기")) return "S04";
+      if (has("그대로 둘게요")) return "P06";
+      if (has("잠 기록 고치기") || has("값 고치기") || (current === "P07" && has("수정"))) return "P06";
+      if (/^person$/.test(t)) return "P07";
+      return null;
+    }
+
+    frame.addEventListener("load", () => {
+      const note = document.getElementById("note");
+      let doc;
+      try { doc = frame.contentDocument; doc.body; } catch (e) { doc = null; }
+      if (!doc) {
+        note.textContent = "파일로 바로 열면 화면 안 버튼 연결이 막혀요. 왼쪽 목록으로 이동하거나, 로컬 서버(http://)로 열어 주세요.";
+        note.classList.add("warn");
+        return;
+      }
+      doc.addEventListener("click", e => {
+        let el = e.target;
+        for (let i = 0; el && i < 6; i++, el = el.parentElement) {
+          const txt = (el.innerText || el.textContent || "").trim();
+          if (!txt || txt.length > 40) continue;
+          const to = route(txt, el);
+          if (to === "SET") { // 세트는 화면 자체 동작을 두고, 3번째에 완료 화면으로
+            setCount++;
+            if (setCount >= 3) setTimeout(() => go("S03"), 400);
+            return;
+          }
+          if (to) {
+            e.preventDefault(); e.stopPropagation();
+            setTimeout(() => (to === "BACK" ? back() : go(to)), 120);
+            return;
+          }
+          if (/^(BUTTON|A)$/.test(el.tagName)) return; // 연결 없는 버튼은 화면 자체 동작에 맡김
+        }
+      }, true);
+    });
+
+    document.getElementById("backBtn").onclick = back;
+    document.getElementById("menuBtn").onclick = () => document.getElementById("aside").classList.add("open");
+    document.getElementById("closeMenu").onclick = () => document.getElementById("aside").classList.remove("open");
+    const start = (location.hash || "").slice(1);
+    go(SCREENS[start] ? start : "S01", false);
+  </script>
+</body>
+</html>

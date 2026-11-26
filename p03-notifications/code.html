@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="ko"><head><meta charset="utf-8"/><meta content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" name="viewport"/><meta content="mobile_stack" name="shell-type"/><link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet"/><link href="https://fonts.googleapis.com" rel="preconnect"/><link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/><link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500&amp;family=Newsreader:ital,opsz,wght@0,6..72,400;1,6..72,400&amp;family=Plus+Jakarta+Sans:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/><script src="https://cdn.tailwindcss.com"></script><script id="tailwind-config">tailwind.config = { darkMode: "class", theme: { extend: { colors: { "inverse-on-surface": "#303032", "on-surface-variant": "#c8c7be", "surface-container": "#1f2021", "on-primary-container": "#65645f", "secondary-fixed-dim": "#c7c6ca", "surface-tint": "#c9c6c0", "surface-container-high": "#292a2b", "on-primary-fixed-variant": "#474742", "primary-fixed-dim": "#c9c6c0", "background": "#121315", "outline": "#929189", "on-primary-fixed": "#1c1c18", "on-tertiary-fixed-variant": "#623f18", "on-tertiary": "#482904", "on-error": "#690005", "tertiary-container": "#ffdcbd", "surface-container-lowest": "#0d0e0f", "tertiary": "#ffffff", "error": "#ffb4ab", "primary-fixed": "#e5e2db", "surface-container-low": "#1b1c1d", "secondary-container": "#46464a", "on-secondary-container": "#b5b4b9", "surface-bright": "#38393a", "surface": "#121315", "on-background": "#e3e2e3", "primary": "#ffffff", "on-surface": "#e3e2e3", "on-tertiary-container": "#845c32", "error-container": "#93000a", "inverse-primary": "#5f5e59", "surface-variant": "#343536", "on-secondary-fixed": "#1b1b1f", "surface-container-highest": "#343536", "tertiary-fixed": "#ffdcbd", "tertiary-fixed-dim": "#f0bd8b", "on-secondary-fixed-variant": "#46464a", "secondary-fixed": "#e3e2e6", "on-error-container": "#ffdad6", "on-secondary": "#2f3034", "surface-dim": "#121315", "inverse-surface": "#e3e2e3", "on-tertiary-fixed": "#2c1600", "on-primary": "#31312c", "secondary": "#c7c6ca", "outline-variant": "#474740", "primary-container": "#e5e2db" }, borderRadius: { "DEFAULT": "1rem", "lg": "2rem", "xl": "3rem", "full": "9999px" }, spacing: { "space-lg": "1.75rem", "space-md": "1rem", "gutter": "1.5rem", "space-xl": "3rem", "space-xs": "0.25rem", "space-sm": "0.5rem", "margin": "2rem" }, fontFamily: { "headline-lg-mobile": ["Newsreader"], "body-lg": ["Plus Jakarta Sans"], "headline-lg": ["Newsreader"], "headline-sm": ["Plus Jakarta Sans"], "headline-md": ["Plus Jakarta Sans"], "headline-xl": ["Newsreader"], "headline-xl-mobile": ["Newsreader"], "body-sm": ["Plus Jakarta Sans"], "body-md": ["Plus Jakarta Sans"], "label-sm": ["JetBrains Mono"], "label-md": ["Plus Jakarta Sans"] }, fontSize: { "headline-lg-mobile": ["28px", { "lineHeight": "36px", "letterSpacing": "-0.015em", "fontWeight": "400" }], "body-lg": ["16px", { "lineHeight": "26px", "fontWeight": "400" }], "headline-lg": ["40px", { "lineHeight": "48px", "letterSpacing": "-0.025em", "fontWeight": "400" }], "headline-sm": ["18px", { "lineHeight": "26px", "letterSpacing": "-0.01em", "fontWeight": "600" }], "headline-md": ["24px", { "lineHeight": "32px", "letterSpacing": "-0.02em", "fontWeight": "600" }], "headline-xl": ["56px", { "lineHeight": "64px", "letterSpacing": "-0.03em", "fontWeight": "400" }], "headline-xl-mobile": ["36px", { "lineHeight": "44px", "letterSpacing": "-0.02em", "fontWeight": "400" }], "body-sm": ["12px", { "lineHeight": "18px", "fontWeight": "400" }], "body-md": ["14px", { "lineHeight": "22px", "fontWeight": "400" }], "label-sm": ["11px", { "lineHeight": "16px", "letterSpacing": "0.05em", "fontWeight": "500" }], "label-md": ["13px", { "lineHeight": "18px", "letterSpacing": "0.01em", "fontWeight": "600" }] } } } };</script><style>@layer base{html,body{width:100vw;min-height:100vh;margin:0;padding:0;background-color:#121315;}body{overscroll-behavior-y:none;-webkit-tap-highlight-color:transparent;}.pb-safe{padding-bottom:env(safe-area-inset-bottom,0px);}.pt-safe{padding-top:env(safe-area-inset-top,0px);}main>:first-child{margin-top:0!important;}main>:last-child{margin-bottom:0!important;}}::-webkit-scrollbar{display:none;}</style></head><body class="bg-surface text-on-surface font-body-md text-body-md flex flex-col min-h-screen antialiased selection:bg-surface-bright selection:text-primary"><header class="fixed top-0 w-full z-50 pt-safe bg-surface/80 backdrop-blur-xl shadow-[0_1px_8px_rgba(0,0,0,0.04)]"><div class="h-16 px-gutter flex items-center justify-between"><button aria-label="뒤로 가기" class="w-11 h-11 -ml-space-xs rounded-full flex items-center justify-center text-on-surface hover:text-primary active:scale-95 transition-all" onclick="history.back()" type="button"><span class="material-symbols-outlined text-[24px]">arrow_back</span></button><div class="flex-1 px-space-xs text-center"><h1 class="font-headline-sm text-headline-sm text-on-surface tracking-tight truncate">P03 Notification Settings</h1></div><div class="flex items-center justify-end gap-space-xs -mr-space-xs"><button aria-label="더보기 메뉴" class="w-11 h-11 rounded-full flex items-center justify-center text-on-surface-variant hover:text-on-surface active:scale-95 transition-all" type="button"><span class="material-symbols-outlined text-[22px]">more_vert</span></button><div class="w-8 h-8 rounded-full bg-primary flex items-center justify-center"><span class="material-symbols-outlined text-on-primary text-[18px]">person</span></div></div></div></header><main class="flex-1 flex flex-col relative w-full pt-16 pb-safe bg-surface"><div class="flex flex-col w-full px-gutter pb-space-xl space-y-space-lg">
+<!-- 상단 감성 안내 카드 (Ethereal Craft Glass) -->
+<div class="relative overflow-hidden rounded-lg bg-surface-container-high/60 backdrop-blur-xl p-space-md shadow-xl">
+<div class="absolute -right-6 -bottom-6 w-32 h-32 rounded-full bg-gradient-to-br from-tertiary-fixed-dim/20 to-transparent blur-2xl pointer-events-none"></div>
+<div class="flex items-start gap-space-md relative z-10">
+<div class="w-12 h-12 rounded-full bg-surface-container-lowest/80 flex items-center justify-center shadow-inner flex-shrink-0">
+<span class="material-symbols-outlined text-primary text-[24px]" style="font-variation-settings: 'FILL' 1;">notifications_active</span>
+</div>
+<div class="flex flex-col min-w-0">
+<div class="inline-flex items-center gap-1.5 mb-1">
+<span class="w-1.5 h-1.5 rounded-full bg-tertiary-fixed-dim animate-pulse"></span>
+<span class="font-label-sm text-label-sm text-on-surface-variant uppercase tracking-wider">알림 에티켓</span>
+</div>
+<h2 class="font-headline-sm text-headline-sm text-on-surface tracking-tight">딱 필요한 순간에만 알려 드려요</h2>
+<p class="font-body-md text-body-md text-on-surface-variant mt-1 leading-relaxed">
+          부담스러운 독촉 대신, 퇴근길과 식사 시간에 맞춘 꼭 필요한 알림만 정성껏 보내드릴게요.
+        </p>
+</div>
+</div>
+</div>
+<!-- 안심 안내 배지 (방해 금지 기본 적용) -->
+<div class="flex items-center gap-space-sm bg-surface-container-lowest/70 backdrop-blur-md px-space-md py-space-sm rounded-full shadow-sm">
+<span class="material-symbols-outlined text-tertiary-fixed-dim text-[20px] flex-shrink-0" style="font-variation-settings: 'FILL' 1;">bedtime</span>
+<p class="font-body-sm text-body-sm text-on-surface-variant min-w-0 truncate">
+      밤 10시 30분 ~ 아침 7시에는 깊은 휴식을 위해 알림을 보내지 않아요.
+    </p>
+</div>
+<!-- 섹션 1: 운동 알림 -->
+<div class="flex flex-col space-y-space-sm">
+<div class="flex items-center justify-between px-space-xs">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-primary text-[20px]">fitness_center</span>
+<h3 class="font-headline-sm text-headline-sm text-on-surface">운동 알림</h3>
+</div>
+<span class="font-label-sm text-label-sm text-tertiary-fixed-dim bg-surface-container-high px-2.5 py-1 rounded-full">실천 집중 모드</span>
+</div>
+<div class="flex flex-col space-y-space-xs">
+<!-- 운동 전날 저녁 알림 -->
+<div class="bg-surface-container/70 backdrop-blur-lg rounded-DEFAULT p-space-md shadow-sm transition-all">
+<div class="flex items-start justify-between gap-space-sm">
+<div class="flex flex-col min-w-0 pr-space-xs">
+<span class="font-body-lg text-body-lg font-semibold text-on-surface">운동 전날 저녁 알림</span>
+<p class="font-body-sm text-body-sm text-on-surface-variant mt-1">
+              다음 날 계획한 운동이 있을 때 전날 저녁에 루틴과 준비물을 미리 알려드려요.
+            </p>
+</div>
+<!-- Toggle Switch -->
+<button aria-checked="true" class="w-12 h-7 bg-primary rounded-full relative p-0.5 flex-shrink-0 transition-colors duration-200" onclick="toggleSwitch(this)" role="switch" type="button">
+<span class="w-6 h-6 rounded-full bg-inverse-on-surface block transition-transform duration-200 transform translate-x-5 shadow-md"></span>
+</button>
+</div>
+<!-- 시간 설정 칩 -->
+<div class="mt-space-md pt-space-sm flex items-center justify-between">
+<span class="font-label-sm text-label-sm text-on-surface-variant">알림 발송 시각</span>
+<button class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-surface-container-high text-primary hover:bg-surface-bright active:scale-95 transition-all" type="button">
+<span class="material-symbols-outlined text-[16px]">schedule</span>
+<span class="font-label-md text-label-md">오후 08:30</span>
+<span class="material-symbols-outlined text-[14px] text-on-surface-variant">expand_more</span>
+</button>
+</div>
+</div>
+<!-- 운동 시작 30분 전 알림 -->
+<div class="bg-surface-container/70 backdrop-blur-lg rounded-DEFAULT p-space-md shadow-sm transition-all">
+<div class="flex items-start justify-between gap-space-sm">
+<div class="flex flex-col min-w-0 pr-space-xs">
+<span class="font-body-lg text-body-lg font-semibold text-on-surface">운동 시작 30분 전 알림</span>
+<p class="font-body-sm text-body-sm text-on-surface-variant mt-1">
+              퇴근 시간에 맞춰 헬스장 챙겨가실 수 있도록 알려드려요.
+            </p>
+</div>
+<button aria-checked="true" class="w-12 h-7 bg-primary rounded-full relative p-0.5 flex-shrink-0 transition-colors duration-200" onclick="toggleSwitch(this)" role="switch" type="button">
+<span class="w-6 h-6 rounded-full bg-inverse-on-surface block transition-transform duration-200 transform translate-x-5 shadow-md"></span>
+</button>
+</div>
+<div class="mt-space-md pt-space-sm flex items-center justify-between">
+<span class="font-label-sm text-label-sm text-on-surface-variant">기준 시점</span>
+<div class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-surface-container-lowest text-on-surface">
+<span class="material-symbols-outlined text-[16px] text-tertiary-fixed-dim">directions_walk</span>
+<span class="font-label-md text-label-md">퇴근 시간 (18:30) 기준</span>
+</div>
+</div>
+</div>
+<!-- 운동 쉬는 날 가벼운 리마인드 -->
+<div class="bg-surface-container/70 backdrop-blur-lg rounded-DEFAULT p-space-md shadow-sm transition-all opacity-80">
+<div class="flex items-start justify-between gap-space-sm">
+<div class="flex flex-col min-w-0 pr-space-xs">
+<span class="font-body-lg text-body-lg font-semibold text-on-surface">운동 쉬는 날 가벼운 리마인드</span>
+<p class="font-body-sm text-body-sm text-on-surface-variant mt-1">
+              휴식일에는 스트레칭이나 물 마시기 등 편안한 휴식을 제안해요.
+            </p>
+</div>
+<button aria-checked="false" class="w-12 h-7 bg-surface-container-highest rounded-full relative p-0.5 flex-shrink-0 transition-colors duration-200" onclick="toggleSwitch(this)" role="switch" type="button">
+<span class="w-6 h-6 rounded-full bg-on-surface-variant block transition-transform duration-200 transform translate-x-0 shadow-md"></span>
+</button>
+</div>
+</div>
+</div>
+</div>
+<!-- 섹션 2: 식단 & 끼니 기록 알림 -->
+<div class="flex flex-col space-y-space-sm">
+<div class="flex items-center justify-between px-space-xs">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-primary text-[20px]">restaurant</span>
+<h3 class="font-headline-sm text-headline-sm text-on-surface">끼니 기록 알림</h3>
+</div>
+<span class="font-label-sm text-label-sm text-on-surface-variant">기록 유지율 +38%</span>
+</div>
+<div class="flex flex-col space-y-space-xs">
+<!-- 아침 기록 알림 -->
+<div class="bg-surface-container/70 backdrop-blur-lg rounded-DEFAULT p-space-md shadow-sm">
+<div class="flex items-center justify-between gap-space-sm">
+<div class="flex flex-col min-w-0">
+<div class="flex items-center gap-2">
+<span class="font-body-lg text-body-lg font-semibold text-on-surface">아침 기록 알림</span>
+<span class="font-label-sm text-label-sm text-on-surface-variant/70 bg-surface-container-high px-2 py-0.5 rounded-full">오전 08:30</span>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant mt-0.5">간단한 아침 식사나 활력 음료를 남겨보세요.</p>
+</div>
+<button aria-checked="false" class="w-12 h-7 bg-surface-container-highest rounded-full relative p-0.5 flex-shrink-0 transition-colors duration-200" onclick="toggleSwitch(this)" role="switch" type="button">
+<span class="w-6 h-6 rounded-full bg-on-surface-variant block transition-transform duration-200 transform translate-x-0 shadow-md"></span>
+</button>
+</div>
+</div>
+<!-- 점심 기록 알림 -->
+<div class="bg-surface-container/70 backdrop-blur-lg rounded-DEFAULT p-space-md shadow-sm">
+<div class="flex items-center justify-between gap-space-sm">
+<div class="flex flex-col min-w-0">
+<div class="flex items-center gap-2">
+<span class="font-body-lg text-body-lg font-semibold text-on-surface">점심 기록 알림</span>
+<span class="font-label-sm text-label-sm text-primary bg-surface-container-high px-2 py-0.5 rounded-full">오후 12:40</span>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant mt-0.5">식사 후 커피 한 잔과 함께하는 여유 있는 기록 타임</p>
+</div>
+<button aria-checked="true" class="w-12 h-7 bg-primary rounded-full relative p-0.5 flex-shrink-0 transition-colors duration-200" onclick="toggleSwitch(this)" role="switch" type="button">
+<span class="w-6 h-6 rounded-full bg-inverse-on-surface block transition-transform duration-200 transform translate-x-5 shadow-md"></span>
+</button>
+</div>
+</div>
+<!-- 저녁 메뉴 및 기록 알림 (특화 기능) -->
+<div class="bg-surface-container/70 backdrop-blur-lg rounded-DEFAULT p-space-md shadow-sm">
+<div class="flex items-start justify-between gap-space-sm">
+<div class="flex flex-col min-w-0">
+<div class="flex items-center gap-2">
+<span class="font-body-lg text-body-lg font-semibold text-on-surface">저녁 메뉴 및 기록 알림</span>
+<span class="font-label-sm text-label-sm text-primary bg-surface-container-high px-2 py-0.5 rounded-full">오후 07:00</span>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant mt-1 leading-normal">
+              퇴근 시간에 맞춰 부담 없는 저녁 메뉴 3가지를 함께 추천해 드려요.
+            </p>
+</div>
+<button aria-checked="true" class="w-12 h-7 bg-primary rounded-full relative p-0.5 flex-shrink-0 transition-colors duration-200" onclick="toggleSwitch(this)" role="switch" type="button">
+<span class="w-6 h-6 rounded-full bg-inverse-on-surface block transition-transform duration-200 transform translate-x-5 shadow-md"></span>
+</button>
+</div>
+<!-- 추천 힌트 미니 바 -->
+<div class="mt-space-md flex items-center gap-space-xs bg-surface-container-low px-space-md py-space-xs rounded-full">
+<span class="material-symbols-outlined text-[16px] text-tertiary-fixed-dim">arrow_back_ios_new</span>
+<span class="font-body-sm text-body-sm text-on-surface-variant">오늘 저녁: 연어 포케, 닭안심 샐러드, 두부 면 요리</span>
+</div>
+</div>
+<!-- 오늘 기록 마무리 -->
+<div class="bg-surface-container/70 backdrop-blur-lg rounded-DEFAULT p-space-md shadow-sm">
+<div class="flex items-center justify-between gap-space-sm">
+<div class="flex flex-col min-w-0">
+<div class="flex items-center gap-2">
+<span class="font-body-lg text-body-lg font-semibold text-on-surface">오늘 기록 마무리</span>
+<span class="font-label-sm text-label-sm text-primary bg-surface-container-high px-2 py-0.5 rounded-full">오후 10:00</span>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant mt-0.5">하루 단백질 충족량과 편안한 잠 기록 챙기기</p>
+</div>
+<button aria-checked="true" class="w-12 h-7 bg-primary rounded-full relative p-0.5 flex-shrink-0 transition-colors duration-200" onclick="toggleSwitch(this)" role="switch" type="button">
+<span class="w-6 h-6 rounded-full bg-inverse-on-surface block transition-transform duration-200 transform translate-x-5 shadow-md"></span>
+</button>
+</div>
+</div>
+</div>
+</div>
+<!-- 섹션 3: 몸 상태 & 주간 돌아보기 -->
+<div class="flex flex-col space-y-space-sm">
+<div class="flex items-center justify-between px-space-xs">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-primary text-[20px]">self_improvement</span>
+<h3 class="font-headline-sm text-headline-sm text-on-surface">몸 상태 &amp; 주간 돌아보기</h3>
+</div>
+</div>
+<div class="flex flex-col space-y-space-xs">
+<!-- 아침 몸 상태 및 잠 기록 알림 -->
+<div class="bg-surface-container/70 backdrop-blur-lg rounded-DEFAULT p-space-md shadow-sm">
+<div class="flex items-center justify-between gap-space-sm">
+<div class="flex flex-col min-w-0">
+<span class="font-body-lg text-body-lg font-semibold text-on-surface">아침 몸 상태 및 잠 기록 알림</span>
+<div class="flex items-center gap-2 mt-1">
+<span class="font-label-sm text-label-sm text-tertiary-fixed-dim bg-surface-container-lowest px-2 py-0.5 rounded-full">오전 07:30</span>
+<p class="font-body-sm text-body-sm text-on-surface-variant truncate">기상 직후 공복 컨디션 체크</p>
+</div>
+</div>
+<button aria-checked="true" class="w-12 h-7 bg-primary rounded-full relative p-0.5 flex-shrink-0 transition-colors duration-200" onclick="toggleSwitch(this)" role="switch" type="button">
+<span class="w-6 h-6 rounded-full bg-inverse-on-surface block transition-transform duration-200 transform translate-x-5 shadow-md"></span>
+</button>
+</div>
+</div>
+<!-- 이번 주 돌아보기 알림 -->
+<div class="bg-surface-container/70 backdrop-blur-lg rounded-DEFAULT p-space-md shadow-sm">
+<div class="flex items-center justify-between gap-space-sm">
+<div class="flex flex-col min-w-0">
+<span class="font-body-lg text-body-lg font-semibold text-on-surface">이번 주 돌아보기 알림</span>
+<div class="flex items-center gap-2 mt-1">
+<span class="font-label-sm text-label-sm text-primary bg-surface-container-lowest px-2 py-0.5 rounded-full">매주 일요일 오후 08:00</span>
+<p class="font-body-sm text-body-sm text-on-surface-variant truncate">한 주간의 기록 정리</p>
+</div>
+</div>
+<button aria-checked="true" class="w-12 h-7 bg-primary rounded-full relative p-0.5 flex-shrink-0 transition-colors duration-200" onclick="toggleSwitch(this)" role="switch" type="button">
+<span class="w-6 h-6 rounded-full bg-inverse-on-surface block transition-transform duration-200 transform translate-x-5 shadow-md"></span>
+</button>
+</div>
+</div>
+</div>
+</div>
+<!-- 하단 저장 CTA 버튼 및 완료 피드백 알림 영역 -->
+<div class="pt-space-md flex flex-col items-center gap-space-sm">
+<button class="w-full h-14 rounded-full bg-primary text-on-primary font-headline-sm text-headline-sm flex items-center justify-center gap-2 shadow-2xl active:scale-[0.98] transition-transform" id="saveBtn" onclick="handleSave(this)" type="button">
+<span class="material-symbols-outlined text-[22px]">check_circle</span>
+<span>알림 설정 저장하기</span>
+</button>
+<p class="font-body-sm text-body-sm text-tertiary-fixed-dim opacity-0 transition-opacity duration-300" id="saveFeedback">
+      설정이 안전하게 동기화되었습니다.
+    </p>
+</div>
+</div>
+<script>
+  function toggleSwitch(button) {
+    const isChecked = button.getAttribute('aria-checked') === 'true';
+    const nextState = !isChecked;
+    button.setAttribute('aria-checked', String(nextState));
+
+    const knob = button.querySelector('span');
+    if (nextState) {
+      button.className = "w-12 h-7 bg-primary rounded-full relative p-0.5 flex-shrink-0 transition-colors duration-200";
+      knob.className = "w-6 h-6 rounded-full bg-inverse-on-surface block transition-transform duration-200 transform translate-x-5 shadow-md";
+    } else {
+      button.className = "w-12 h-7 bg-surface-container-highest rounded-full relative p-0.5 flex-shrink-0 transition-colors duration-200";
+      knob.className = "w-6 h-6 rounded-full bg-on-surface-variant block transition-transform duration-200 transform translate-x-0 shadow-md";
+    }
+  }
+
+  function handleSave(button) {
+    const feedback = document.getElementById('saveFeedback');
+    button.disabled = true;
+    button.classList.add('opacity-80');
+    
+    feedback.classList.remove('opacity-0');
+    feedback.classList.add('opacity-100');
+
+    setTimeout(() => {
+      button.disabled = false;
+      button.classList.remove('opacity-80');
+      setTimeout(() => {
+        feedback.classList.add('opacity-0');
+        feedback.classList.remove('opacity-100');
+      }, 2000);
+    }, 600);
+  }
+</script></main></body></html>
